@@ -6,20 +6,42 @@ import { Link2, Globe, Code2, Download, Send } from 'lucide-react';
 const RESUME_LINK = 'https://drive.google.com/file/d/1WQQG9fGuGE0unEsnAToxjCUnX6YNbPZB/view?usp=sharing';
 
 const Hero = () => {
+  const education = [
+    {
+      period: '2023 — 2027',
+      title: 'B.Tech in Computer Science (CSE)',
+      subtitle: 'G.L. Bajaj Institute of Technology & Management, Greater Noida',
+      active: true,
+    },
+    {
+      period: '2022',
+      title: 'Senior Secondary Education',
+      subtitle: 'VBS School, Jaunpur',
+    },
+    {
+      period: '2020',
+      title: 'Secondary Education',
+      subtitle: 'ASHS School, Jaunpur',
+    },
+  ];
+
   return (
-    <section id="home" className="min-h-screen flex flex-col justify-center items-center px-6 relative overflow-hidden bg-[#030712]">
+    <section
+      id="home"
+      className="min-h-screen flex flex-col items-center px-6 pt-28 md:pt-32 pb-16 relative overflow-hidden bg-[#030712]"
+    >
       {/* Dynamic Background Glows */}
       <div className="absolute top-1/4 left-1/4 w-72 h-72 bg-indigo-600/10 blur-[120px] rounded-full animate-pulse" />
       <div className="absolute bottom-1/4 right-1/4 w-72 h-72 bg-purple-600/10 blur-[120px] rounded-full animate-pulse delay-700" />
 
-      <motion.div 
+      <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8 }}
-        className="text-center space-y-6 z-10"
+        className="text-center space-y-6 z-10 w-full"
       >
         
-        <h1 className="text-6xl md:text-9xl font-black text-white tracking-tighter">
+        <h1 className="text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-black text-white tracking-tighter leading-none">
           Prakhar Gupta
         </h1>
 
@@ -74,15 +96,54 @@ const Hero = () => {
             <Code2 size={32} />
           </a>
         </div>
-      </motion.div>
 
-      {/* Scroll Indicator */}
-      <motion.div 
-        animate={{ y: [0, 10, 0] }}
-        transition={{ duration: 2, repeat: Infinity }}
-        className="absolute bottom-10 text-slate-600"
-      >
-        <div className="w-[1px] h-12 bg-gradient-to-b from-indigo-500 to-transparent mx-auto" />
+        {/* Education Timeline */}
+        <div className="mt-16 w-full flex flex-col items-center">
+          <div className="w-full max-w-2xl">
+            <div className="flex items-center justify-center gap-4 mb-6">
+              <span className="text-indigo-400 font-mono tracking-[0.35em] text-lg uppercase">
+                Education
+              </span>
+              {/* <div className="h-px w-32 md:w-48 bg-gradient-to-r from-indigo-500/40 via-purple-500/20 to-transparent" /> */}
+            </div>
+
+            <div className="space-y-6">
+              {education.map((item) => (
+                <div
+                  key={`${item.period}-${item.title}`}
+                  className="rounded-2xl border border-white/10 bg-white/[0.02] px-6 py-5 text-center"
+                >
+                  <span
+                    className={[
+                      'mx-auto mb-3 block h-3.5 w-3.5 rounded-full ring-4',
+                      item.active
+                        ? 'bg-indigo-400 ring-indigo-400/20'
+                        : 'bg-white/20 ring-white/10',
+                    ].join(' ')}
+                  />
+                  <div className="text-xs tracking-widest uppercase text-slate-500">
+                    {item.period}
+                  </div>
+                  <div className="mt-1 text-white font-bold leading-snug">
+                    {item.title}
+                  </div>
+                  <div className="mt-1 text-sm text-slate-400 leading-relaxed">
+                    {item.subtitle}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Scroll Indicator (moved below education) */}
+            <motion.div
+              animate={{ y: [0, 10, 0] }}
+              transition={{ duration: 2, repeat: Infinity }}
+              className="mt-10 text-slate-600 flex justify-center"
+            >
+              <div className="w-[1px] h-12 bg-gradient-to-b from-indigo-500 to-transparent" />
+            </motion.div>
+          </div>
+        </div>
       </motion.div>
     </section>
   );
