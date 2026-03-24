@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@theme {
+  /* This is where you'll define custom colors later if needed */
+  --color-dark-bg: #030712;
+}
+
+/* Custom base styles in v4 */
+@layer base {
+  body {
+    background-color: #030712; /* Using hex directly to avoid lookup errors */
+    color: theme('colors.slate.300'); 
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* If you want to keep using @apply for the body, do it like this: */
+/*
+body {
+  @apply bg-slate-950 text-slate-300;
+}
+*/
