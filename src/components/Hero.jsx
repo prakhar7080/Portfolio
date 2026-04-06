@@ -1,6 +1,6 @@
 import React from 'react';
 import { Typewriter } from 'react-simple-typewriter';
-import { motion } from 'framer-motion';
+import { motion, useMotionValue, useSpring } from 'framer-motion';
 import { Download, Send } from 'lucide-react';
 import { SiGithub, SiLeetcode } from 'react-icons/si';
 import { FaLinkedinIn } from 'react-icons/fa6';
@@ -8,6 +8,27 @@ import { FaLinkedinIn } from 'react-icons/fa6';
 const RESUME_LINK = 'https://drive.google.com/file/d/1WQQG9fGuGE0unEsnAToxjCUnX6YNbPZB/view?usp=sharing';
 
 const Hero = () => {
+  const cursorX = useMotionValue(-200);
+  const cursorY = useMotionValue(-200);
+  const glowX = useSpring(cursorX, { stiffness: 260, damping: 28, mass: 0.25 });
+  const glowY = useSpring(cursorY, { stiffness: 260, damping: 28, mass: 0.25 });
+  const [showGlow, setShowGlow] = React.useState(false);
+
+  const terminalRows = [
+    {
+      command: 'whoami',
+      output: 'Prakhar Gupta - MERN Developer',
+    },
+    {
+      command: 'stack --primary',
+      output: 'React, Node.js, Express, MongoDB, Tailwind',
+    },
+    {
+      command: 'status',
+      output: 'Open to internships and full-stack opportunities',
+    },
+  ];
+
   const education = [
     {
       period: '2023 — 2027',
@@ -31,7 +52,30 @@ const Hero = () => {
     <section
       id="home"
       className="min-h-screen flex flex-col items-center px-6 pt-28 md:pt-32 pb-16 relative overflow-hidden bg-[#030712]"
+      onMouseEnter={() => setShowGlow(true)}
+      onMouseLeave={() => {
+        setShowGlow(false);
+        cursorX.set(-200);
+        cursorY.set(-200);
+      }}
+      onMouseMove={(e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        cursorX.set(e.clientX - rect.left);
+        cursorY.set(e.clientY - rect.top);
+      }}
     >
+      {/* Custom cursor glow - only inside Hero */}
+      <motion.div
+        aria-hidden="true"
+        className="absolute pointer-events-none z-[1] h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-indigo-500/25 blur-3xl"
+        style={{
+          left: glowX,
+          top: glowY,
+          opacity: showGlow ? 0.9 : 0,
+        }}
+        transition={{ duration: 0.2 }}
+      />
+
       {/* Dynamic Background Glows */}
       <div className="absolute top-1/4 left-1/4 w-72 h-72 bg-indigo-600/10 blur-[120px] rounded-full animate-pulse" />
       <div className="absolute bottom-1/4 right-1/4 w-72 h-72 bg-purple-600/10 blur-[120px] rounded-full animate-pulse delay-700" />
@@ -47,24 +91,51 @@ const Hero = () => {
           Prakhar Gupta
         </h1>
 
-        <div className="text-xl md:text-3xl font-medium text-slate-400 min-h-[40px]">
-          I am a{' '}
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-400 font-bold">
-            <Typewriter
-              words={['MERN Stack Developer', 'DSA Enthusiast', 'B.Tech CSE Student']}
-              loop={true}
-              cursor
-              cursorStyle='|'
-              typeSpeed={70}
-              deleteSpeed={50}
-              delaySpeed={2000}
-            />
-          </span>
+        <div className="max-w-3xl mx-auto w-full mt-10">
+          <div className="rounded-2xl border border-indigo-500/20 bg-[#0b1220]/70 backdrop-blur-sm overflow-hidden text-left shadow-[0_0_30px_rgba(99,102,241,0.12)]">
+            <div className="px-4 py-3 border-b border-white/10 flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
+                <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
+                <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
+              </div>
+              <span className="text-[11px] font-mono tracking-wide text-slate-500">
+                prakhargupta3510@gmail.com
+              </span>
+            </div>
+
+            <div className="px-4 py-4 md:px-5 md:py-5 space-y-4 font-mono text-sm md:text-base">
+              {terminalRows.map((row, idx) => (
+                <motion.div
+                  key={row.command}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.12 * idx, duration: 0.35 }}
+                >
+                  <div className="text-indigo-300">
+                    <span className="text-indigo-400">$</span> {row.command}
+                  </div>
+                  <div className="text-slate-300 mt-1">
+                    {row.output}
+                    {idx === terminalRows.length - 1 && (
+                      <span className="ml-1 inline-block text-indigo-400">
+                        <Typewriter
+                          words={['|']}
+                          loop={true}
+                          cursor={false}
+                          typeSpeed={150}
+                          deleteSpeed={150}
+                          delaySpeed={500}
+                        />
+                      </span>
+                    )}
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
         </div>
 
-        <p className="max-w-xl mx-auto text-slate-500 text-lg md:text-xl leading-relaxed">
-          Crafting performant web experiences and solving complex algorithmic challenges with precision.
-        </p>
 
         {/* Action Buttons */}
         <div className="flex flex-wrap gap-5 justify-center mt-12">

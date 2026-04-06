@@ -7,6 +7,7 @@ import Projects from './components/Projects'; // Add this
 import Certifications from './components/Certifications';
 import Resume from './components/Resume';
 import Contact from './components/Contact';
+import ScrollReveal from './components/ScrollReveal';
 
 function App() {
   return (
@@ -17,12 +18,24 @@ function App() {
       <main>
         {/* This Hero component contains your Typewriter and Social Icons */}
         <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <Certifications />
-        <Resume />
-        <Contact />
+        <ScrollReveal>
+          <About />
+        </ScrollReveal>
+        <ScrollReveal>
+          <Skills />
+        </ScrollReveal>
+        <ScrollReveal>
+          <Projects />
+        </ScrollReveal>
+        <ScrollReveal>
+          <Certifications />
+        </ScrollReveal>
+        <ScrollReveal>
+          <Resume />
+        </ScrollReveal>
+        <ScrollReveal>
+          <Contact />
+        </ScrollReveal>
       </main>
     </div>
   );
