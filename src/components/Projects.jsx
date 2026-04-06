@@ -1,5 +1,6 @@
 import React from 'react';
-import { ExternalLink, Link2, ShieldCheck, Book } from 'lucide-react';
+import { ExternalLink, ShieldCheck, Book } from 'lucide-react';
+import { SiGithub } from 'react-icons/si';
 
 const ProjectCard = ({ title, description, tech, github, live, icon: Icon, gradient }) => (
   <div className="group relative p-8 rounded-3xl bg-slate-900/40 border border-white/5 hover:border-white/10 transition-all overflow-hidden">
@@ -12,7 +13,7 @@ const ProjectCard = ({ title, description, tech, github, live, icon: Icon, gradi
           <Icon size={28} />
         </div>
         <div className="flex gap-4 text-slate-400">
-          <a href={github} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors"><Link2 size={20} /></a>
+          <a href={github} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors"><SiGithub size={20} /></a>
           {/* <a href={live} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors"><ExternalLink size={20} /></a> */}
         </div>
       </div>

@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
-import { Mail, Link2, Globe, Send } from 'lucide-react';
+import { Mail, Send } from 'lucide-react';
+import { SiGithub } from 'react-icons/si';
+import { FaLinkedinIn } from 'react-icons/fa6';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -43,10 +45,10 @@ const Contact = () => {
               </div>
               <div className="flex items-center gap-4 text-slate-300">
                 <a href="https://github.com/prakhar7080" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center hover:text-white transition-colors">
-                  <Link2 size={20} />
+                  <SiGithub size={20} />
                 </a>
                 <a href="https://www.linkedin.com/in/prakhargupta510/" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center hover:text-[#0077b5] transition-colors">
-                  <Globe size={20} />
+                  <FaLinkedinIn size={20} />
                 </a>
               </div>
             </div>

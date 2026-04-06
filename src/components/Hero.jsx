@@ -1,7 +1,9 @@
 import React from 'react';
 import { Typewriter } from 'react-simple-typewriter';
 import { motion } from 'framer-motion';
-import { Link2, Globe, Code2, Download, Send } from 'lucide-react';
+import { Download, Send } from 'lucide-react';
+import { SiGithub, SiLeetcode } from 'react-icons/si';
+import { FaLinkedinIn } from 'react-icons/fa6';
 
 const RESUME_LINK = 'https://drive.google.com/file/d/1WQQG9fGuGE0unEsnAToxjCUnX6YNbPZB/view?usp=sharing';
 
@@ -87,13 +89,13 @@ const Hero = () => {
         {/* Social Icons */}
         <div className="flex gap-10 justify-center mt-16 text-slate-500">
           <a href="https://github.com/prakhar7080" target="_blank" rel="noopener noreferrer" className="hover:text-white hover:-translate-y-1.5 transition-all duration-300">
-            <Link2 size={32} />
+            <SiGithub size={32} />
           </a>
           <a href="https://www.linkedin.com/in/prakhargupta510/" target="_blank" rel="noopener noreferrer" className="hover:text-[#0077b5] hover:-translate-y-1.5 transition-all duration-300">
-            <Globe size={32} />
+            <FaLinkedinIn size={32} />
           </a>
           <a href="https://leetcode.com/u/prakhar7080/" target="_blank" rel="noopener noreferrer" className="hover:text-[#ffa116] hover:-translate-y-1.5 transition-all duration-300">
-            <Code2 size={32} />
+            <SiLeetcode size={32} />
           </a>
         </div>
 
