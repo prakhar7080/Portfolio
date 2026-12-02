@@ -2,7 +2,7 @@ import React from 'react';
 import { FileText, ExternalLink } from 'lucide-react';
 
 // Paste your Google Drive resume link here.
-const RESUME_LINK = 'https://drive.google.com/file/d/1WQQG9fGuGE0unEsnAToxjCUnX6YNbPZB/view?usp=sharing';
+const RESUME_LINK = 'https://drive.google.com/file/d/18x8oL6Kt_AUs0EOAAcY80jKhK9QHE_-M/view?usp=sharing';
 
 const getPreviewUrl = (url) => {
   if (!url) return '';
